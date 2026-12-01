@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ITSSPOTLIGHT — Outdoor Media &amp; DOOH Advertising Marketplace</title>
+  <meta name="description" content="Book Cinepolis cinema lobbies (63 cities), CP67 Mall Mohali, Haldiram North India, and Mannat Group Delhi-Katra screens with 8-frame live creative preview and Admin approval." />
+  <link rel="canonical" href="https://itsspotlight.com/" />
+  <meta property="og:title" content="ITSSPOTLIGHT — Outdoor &amp; DOOH Advertising Marketplace" />
+  <meta property="og:description" content="Select media, preview 8 frames before upload, submit for Admin approval, and book online." />
+  <meta property="og:url" content="https://itsspotlight.com/" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ITSSPOTLIGHT",
+    "url": "https://itsspotlight.com/",
+    "logo": "https://itsspotlight.com/assets/logo-itsspotlight.svg",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9899231616", "email": "vivek@itsspotlight.com", "contactType": "sales", "areaServed": "IN" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="https://itsspotlight.com/" style="display:flex;align-items:center;" aria-label="ITSSPOTLIGHT Home">
+        <img src="assets/logo-itsspotlight.svg" alt="ITSSPOTLIGHT Logo" style="height:38px;" />
+      </a>
+      <nav class="panel-tabs" aria-label="Platform Panels">
+        <button class="panel-tab active" data-panel="panel-public" onclick="switchPanel('panel-public')">1. Public Website</button>
+        <button class="panel-tab" data-panel="panel-admin" onclick="switchPanel('panel-admin')">2. Super Admin</button>
+        <button class="panel-tab" data-panel="panel-vendor" onclick="switchPanel('panel-vendor')">3. Media Vendor</button>
+        <button class="panel-tab" data-panel="panel-engine" onclick="switchPanel('panel-engine')">4. Inventory Engine</button>
+        <button class="panel-tab" data-panel="panel-ai" onclick="switchPanel('panel-ai')">5. AI Agent</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="panel-public" class="panel-view active section">
+      <div class="card" style="background:var(--brand-surface);margin-bottom:1.5rem;">
+        <span class="badge badge-orange">itsspotlight.com · End-to-End DOOH Booking</span>
+        <h1 style="margin:0.5rem 0;">Book Verified DOOH &amp; Outdoor Screens Across India</h1>
+        <p style="color:var(--text-muted);margin:0;">Flow: Select Media &gt; Select Frame (8 options) &gt; Upload &gt; Preview &gt; Admin Approval &gt; Checkout &gt; Payment &gt; Email + WhatsApp Confirmation.</p>
+      </div>
+
+      <h2 id="inventory">Step 1: Select Media Inventory</h2>
+      <div id="public-inventory-grid" class="grid grid-3" style="margin-bottom:2rem;"></div>
+
+      <div id="creative-studio" class="card" style="margin-bottom:2rem;">
+        <h2 style="margin-top:0;">Step 2–4: Choose From 8 Frames BEFORE Upload &amp; Live Preview</h2>
+        <div id="frame-selector-grid" class="grid grid-4" style="margin-bottom:1.25rem;"></div>
+        <div class="grid grid-2">
+          <div>
+            <div style="margin-bottom:0.75rem;"><label><strong>Upload Creative (JPG, PNG, PDF)</strong></label><input type="file" accept=".jpg,.jpeg,.png,.pdf" onchange="handleCreativeFile(event)" /></div>
+            <div style="margin-bottom:0.75rem;"><label><strong>Campaign Name</strong></label><input id="campaign-title" placeholder="e.g., Festive Launch 2026" /></div>
+            <div style="margin-bottom:0.75rem;"><label><strong>Email (for confirmation)</strong></label><input id="cust-email" type="email" placeholder="you@company.com" /></div>
+            <div style="margin-bottom:0.75rem;"><label><strong>WhatsApp Number (for confirmation)</strong></label><input id="cust-phone" type="tel" placeholder="+91 9899231616" /></div>
+            <button class="btn btn-accent" onclick="submitCreativeForApproval()" style="width:100%;">Submit Creative for Mandatory Admin Approval</button>
+          </div>
+          <div id="live-preview-stage" class="live-stage"></div>
+        </div>
+      </div>
+
+      <h2>Your Creative Approval &amp; Checkout Tracker</h2>
+      <div id="customer-tracker" style="margin-bottom:2rem;"></div>
+
+      <div class="grid grid-2" id="blog">
+        <article class="card">
+          <span class="badge badge-orange">Blog · SEO Guide</span>
+          <h3>How to Plan Pan-India Cinema Lobby DOOH Campaigns</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Best practices for vertical 9:16 creatives across 63 Cinepolis cities, dwell-time optimization, and compliance checks.</p>
+        </article>
+        <article class="card" id="news">
+          <span class="badge">News &amp; Updates</span>
+          <h3>Delhi → Katra Highway Corridor Network Now Live</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Reach highway diners across Haldiram and Mannat Group Haveli &amp; Restaurant screens with synchronized bookings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-admin" class="panel-view section">
+      <h1>Super Admin Control Center</h1>
+      <div id="admin-lock" class="card" style="max-width:420px;">
+        <h3>Admin Access</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);">Admin approvals require the authenticated backend. This static preview does not grant admin access.</p>
+      </div>
+      <div id="admin-content" style="display:none;">
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h2>Mandatory Creative Moderation Queue (No Vulgar Content Allowed)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Creative</th><th>Media &amp; Frame</th><th>Status</th><th>Admin Action</th></tr></thead>
+              <tbody id="admin-creative-queue"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Developer Roles &amp; Permissions Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Capability</th><th>Super Admin</th><th>Media Vendor</th></tr></thead>
+              <tbody>
+                <tr><td>Approve / Disapprove Creatives</td><td><span class="badge badge-green">Yes (Final Authority)</span></td><td><span class="badge badge-red">No (403 Blocked)</span></td></tr>
+                <tr><td>Edit / Annotate Creatives</td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-red">No</span></td></tr>
+                <tr><td>Manage Inventory</td><td><span class="badge badge-green">All Vendors</span></td><td><span class="badge badge-amber">Own Only (Approval Req.)</span></td></tr>
+                <tr><td>Publish Blog &amp; News</td><td><span class="badge badge-green">Yes</span></td><td><span class="badge badge-red">No</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-vendor" class="panel-view section">
+      <h1>Media Vendor Portal (Vendor-Isolated)</h1>
+      <p style="color:var(--text-muted);">Vendors manage their own screens and view Admin-approved creatives only. Vendors cannot approve creatives.</p>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Vendor</th><th>Inventory</th><th>Avail / Total</th><th>Status</th></tr></thead>
+          <tbody id="vendor-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-engine" class="panel-view section">
+      <h1>Inventory Management Engine (Auto-Synced)</h1>
+      <p style="color:var(--text-muted);">Automatically decrements Available and increments Booked when payment is confirmed.</p>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>SKU</th><th>Media Inventory</th><th>Total</th><th>Available</th><th>Reserved</th><th>Booked</th></tr></thead>
+          <tbody id="engine-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-ai" class="panel-view section">
+      <h1>AI Inventory &amp; Compliance Assistant</h1>
+      <p style="color:var(--text-muted);">Monitors stock discrepancies and flags policy issues. Strictly blocked from approving creatives.</p>
+      <button class="btn btn-accent" onclick="runAiScan()" style="margin-bottom:1rem;">Run Live Inventory Scan</button>
+      <div id="ai-log-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>ITSSPOTLIGHT</strong> · <a href="https://itsspotlight.com/" style="color:#ea4d24;">itsspotlight.com</a> · Sales: +91 9899231616 · vivek@itsspotlight.com
+      <div class="social-links" aria-label="Official Social Media Links">
+        <a class="social-btn" href="https://facebook.com/itsspotlight" target="_blank" rel="noopener">Meta / Facebook</a>
+        <a class="social-btn" href="https://snapchat.com/add/itsspotlight" target="_blank" rel="noopener">Snapchat</a>
+        <a class="social-btn" href="https://google.com/search?q=itsspotlight" target="_blank" rel="noopener">Google</a>
+        <a class="social-btn" href="https://x.com/itsspotlight" target="_blank" rel="noopener">X</a>
+        <a class="social-btn" href="https://linkedin.com/company/itsspotlight" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+import "dotenv/config";
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import adminCreativeRoutes from "./routes/adminCreative.routes";
+import paymentRoutes from "./routes/payment.routes";
+import { requireAuth } from "./middleware/auth";
+import { registerSseClient } from "./services/sse";
+
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }));
+app.use(express.json({ limit: "2mb" }));
+app.use(cookieParser());
+app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.get("/api/v1/events/stream", requireAuth, (_req, res) => registerSseClient(res));
+app.use("/api/v1/admin/creatives", adminCreativeRoutes);
+app.use("/api/v1/payments", paymentRoutes);
+app.listen(Number(process.env.PORT || 4000), () => console.log("ITSSPOTLIGHT Marketplace API running"));
