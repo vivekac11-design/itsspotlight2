@@ -37,7 +37,9 @@ Then open **GitHub Repo → Settings → Pages → Source: GitHub Actions** (or 
 ## Running the Full-Stack Backend Locally
 
 ```bash
-# Create backend/.env with the backend's required configuration.
-# Set POSTGRES_PASSWORD in the environment before starting Compose.
+# Copy these templates, then fill in private values. Use the same database
+# password in .env and in backend/.env's DATABASE_URL.
+cp .env.example .env
+cp backend/.env.example backend/.env
 docker compose up -d --build
 ```
