@@ -1,12 +1,15 @@
 # ITSSPOTLIGHT — Outdoor Media & DOOH Advertising Marketplace
 
 Official Website: https://itsspotlight.com/
+Primary CMS/ERP integration: https://spotx.in/ (adapter architecture)
 Brand Palette (Locked from Logo): `#0b0b0b` (Black) · `#ea4d24` (Spotlight Orange-Red) · `#f7f7f8` (Light Surface) · `#ffffff` (White)
 
 ## Repository Structure
+- `docs/PRODUCT_TECHNICAL_SPEC.md` — Product, UX, and technical specification (v2.0).
 - `index.html`, `css/styles.css`, `js/app.js`, `data/inventory.json`, `assets/logo-itsspotlight.svg` — Production-ready static frontend at repo root (deploys instantly on GitHub Pages, Netlify, or Vercel).
 - `robots.txt` & `sitemap.xml` — SEO crawler and indexing configuration.
-- `backend/` — Complete Node.js + Express + TypeScript backend API with 21-table PostgreSQL schema (`migrations/002_marketplace_schema.sql`), JWT + MFA + RBAC, 8-frame Creative Engine, Strict Admin Approval, Razorpay HMAC Webhook Verification, Idempotent Email/WhatsApp Notifications, SSE sync, AI Assistant, and Vitest security tests.
+- `backend/` — Node.js + Express + TypeScript API, PostgreSQL schema, JWT/MFA/RBAC middleware, Razorpay webhook handling, notifications, SSE, a CMS/ERP adapter interface, and Vitest security tests.
+- `backend/src/services/cmsAdapter.service.ts` — SpotX-backed CMS/ERP adapter implementation.
 - `docker-compose.yml` — One-command PostgreSQL + Backend deployment.
 - `.github/workflows/deploy-pages.yml` — Automatic GitHub Pages deployment on push to `main`.
 
@@ -17,29 +20,20 @@ Brand Palette (Locked from Logo): `#0b0b0b` (Black) · `#ea4d24` (Spotlight Oran
 4. **Inventory Engine** — Auto-synced stock matrix (Total, Available, Reserved, Booked). Updates automatically after verified payment.
 5. **AI Agent** — Low-stock & discrepancy monitoring plus advisory content flags; strictly blocked from approving creatives.
 
-## How to Upload to GitHub & Go Live
-```bash
-# 1. Unzip this folder and enter it
-cd itsspotlight-github-repo
+## Upload to GitHub & Go Live
 
-# 2. Initialize Git and commit
-git init
-git add .
-git commit -m "Initial commit: ITSSPOTLIGHT 5-panel DOOH marketplace"
-
-# 3. Link your GitHub repository and push
-git branch -M main
-git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
-git push -u origin main
-```
-Then open **GitHub Repo → Settings → Pages → Source: GitHub Actions** (or `Deploy from a branch` → `main` / `/(root)`). Your site will be live in ~1 minute.
+The GitHub Actions workflow deploys the static frontend when changes are pushed to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository.
 
 ## Running the Full-Stack Backend Locally
 
+Copy the environment templates and fill in private values before starting Docker Compose. Use the same PostgreSQL password in `.env` and in `backend/.env`'s `DATABASE_URL`. Set the CMS adapter credentials only if you intend to connect to SpotX.
+
 ```bash
-# Copy these templates, then fill in private values. Use the same database
-# password in .env and in backend/.env's DATABASE_URL.
 cp .env.example .env
 cp backend/.env.example backend/.env
 docker compose up -d --build
 ```
+
+## Static Admin Preview
+
+The static website does not grant admin access. Creative approval requires the authenticated backend; do not put credentials in the frontend.
